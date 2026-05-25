@@ -1,0 +1,64 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+  body {
+    background-color: #001428;
+    @apply text-white font-sans antialiased selection:bg-primary/20 selection:text-white;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  /* Cyan gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(90deg, #00FFFF, #00CCCC);
+  }
+  /* Glass panel — navy tinted */
+  .glass-panel {
+    background: rgba(0, 30, 60, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 255, 255, 0.08);
+  }
+  /* Cyan glow shadow for buttons */
+  .glow-cyan {
+    box-shadow: 0 0 28px rgba(0, 255, 255, 0.35);
+  }
+  .glow-cyan:hover {
+    box-shadow: 0 0 44px rgba(0, 255, 255, 0.55);
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .animate-scroll-up       { animation: scroll-up 32s linear infinite; }
+  .animate-scroll-up-slow  { animation: scroll-up 44s linear infinite; }
+  .animate-marquee-right   { animation: marquee-right 30s linear infinite; }
+  .animate-marquee-left    { animation: marquee-left  30s linear infinite; }
+  .animate-team-slide      { animation: team-slide   40s linear infinite; }
+}
+
+@keyframes scroll-up {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+@keyframes marquee-right {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+@keyframes marquee-left {
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes team-slide {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
